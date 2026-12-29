@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Exam Study Planner</title>
+<style>
+:root{--p:#7041b8;--d:#39205f;--bg:#f7f1ff;--line:#e8def5;--muted:#756b85}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#f7f1ff,#fff7fb);color:#29213a}
+header{padding:28px 6%;background:linear-gradient(120deg,#4c2784,#8756cb);color:white}
+header small{letter-spacing:2px;font-weight:bold}h1{font-size:clamp(30px,5vw,46px);margin:18px 0 8px}header p{margin:0;color:#eee4ff}
+main{max-width:1050px;margin:28px auto;padding:0 20px 45px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px #4c278410}
+h2{color:var(--d);margin:0 0 8px}.muted{color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:18px}
+.day{background:white;border:1px solid var(--line);border-radius:16px;padding:17px 12px;text-align:left;cursor:pointer;min-height:105px;color:#29213a}
+.day:hover{border-color:#a985d7;transform:translateY(-2px)}.day b{display:block;color:var(--p);font-size:12px;letter-spacing:1px}.day strong{display:block;margin:8px 0 5px;font-size:17px}.day small{color:var(--muted)}.day.done{background:#effcf6;border-color:#a8e0c9}
+.progress{height:9px;background:#eee7f7;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:#8a5bd0;width:0}
+#detail{display:none}button{font:inherit}.back,.nav{border:0;border-radius:11px;padding:11px 15px;font-weight:bold;cursor:pointer}.back,.prev{background:#eee7f7;color:var(--d)}.nav{background:var(--p);color:white}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{background:#ffe8f3;color:#99466f;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:bold}
+table{width:100%;border-collapse:collapse;margin-top:20px}th{text-align:left;background:#f3edff;color:var(--d);padding:13px}td{padding:13px;border-bottom:1px solid var(--line);font-size:14px}td:first-child{font-weight:bold;color:var(--p);white-space:nowrap;width:145px}.break td{background:#fff8fc;color:#98617e}
+input{accent-color:#249b72;width:18px;height:18px}.checked{text-decoration:line-through;color:#999}.tip{background:#f8f3ff;border-left:4px solid #9a70d2;padding:14px;border-radius:10px;margin-top:18px;color:#5c4b75;line-height:1.5}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}footer{text-align:center;color:#8b8197;font-size:12px;padding:0 15px 25px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}td{font-size:12px;padding:10px}td:first-child{width:110px}}
+</style></head><body>
+<header><small>🎓 STUDY SMART</small><h1>My Exam Study Planner</h1><p>10-Day Semester Exam Preparation · Plan • Prepare • Perform</p></header>
+<main>
+<section id="home" class="panel"><h2>Your 10-Day Study Journey 📚</h2><p class="muted">Choose a day to open its timetable. Tick each task when you finish it. Use Next Day to move through the plan.</p>
+<div class="muted" style="display:flex;justify-content:space-between;font-size:13px"><span>Overall task progress</span><b id="pct">0% completed</b></div><div class="progress"><span id="bar"></span></div>
+<div class="grid" id="days"></div></section>
+<section id="detail" class="panel"><div class="head"><button class="back" id="back">← Back to all days</button><span class="tag" id="tag">DAY 01 / 10</span></div>
+<h2 id="title" style="font-size:28px;margin-top:18px">Day 01</h2><p class="muted" id="subtitle"></p>
+<table><thead><tr><th>Time</th><th>Study activity</th><th>Done</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="tip" id="tip"></div><div class="actions"><button class="back prev" id="prev">← Previous day</button><button class="nav" id="next">Next day →</button></div></section>
+</main><footer>My Exam Study Planner · Sample timetable — replace sample subjects with your actual semester syllabus.</footer>
+<script>
+const names=["Day 01","Day 02","Day 03","Day 04","Day 05","Day 06","Day 07","Day 08","Day 09","Day 10"];
+const subtitles=["Build your study foundation","Strengthen your understanding","Cover the next units","Practise and remember","Complete the syllabus","Start full-syllabus revision","Focus on exam questions","Practise with a sample paper","Final topic revision","Ready for semester exams"];
+const subjects=["Core Subject 1","Core Subject 2","Core Subject 3","Practical / Lab","Language / Elective"];
+const topics=[
+["Unit 1 – Introduction and basic concepts","Unit 1 – Important definitions","Unit 1 – Short-answer questions","Review notes and key terms"],
+["Unit 2 – Main concepts","Unit 2 – Diagrams and explanations","Unit 2 – Important 5-mark questions","Practise textbook exercises"],
+["Unit 3 – Fundamental topics","Unit 3 – Examples and applications","Unit 3 – Previous-question practice","Revise difficult concepts"],
+["Unit 4 – Important concepts","Unit 4 – Detailed answers","Unit 4 – Short notes and definitions","Write answers from memory"],
+["Unit 5 – Overview and key points","Unit 5 – Important questions","Unit 5 – Practice problems","Prepare a unit-wise summary"],
+["Revise Unit 1 and Unit 2","Revise Unit 3","Revise Unit 4 and Unit 5","Self-test: mixed questions"],
+["Important 2-mark questions","Important 5-mark questions","Important 10-mark questions","Practise diagrams / programs"],
+["Previous semester question paper","Review mistakes and weak areas","Timed answer-writing practice","Revise key formulas / terms"],
+["Full syllabus quick revision","Focus on difficult topics","Flashcards and important definitions","Prepare exam materials"],
+["Final revision – all units","Review important questions","Light recap and confidence check","Rest and prepare for exam"]];
+const times=["6:30 – 7:30 AM","7:30 – 8:00 AM","8:00 – 9:30 AM","9:30 – 10:00 AM","10:00 – 11:00 AM","11:00 AM – 12:00 PM","12:00 – 1:00 PM","2:00 – 3:00 PM","3:00 – 3:30 PM","3:30 – 4:30 PM","7:00 – 7:30 PM"];
+const tips=["Start with the topics you find most difficult. Keep distractions away.","Explain each topic in your own words to check your understanding.","Use diagrams, examples and short notes to remember main ideas.","Practise writing answers instead of only reading notes.","Check which units still need more attention.","Try a short self-test and revisit questions you could not answer.","Practise answering within a time limit, then review calmly.","Use a previous question paper to understand the exam pattern.","Focus on key concepts, definitions and important questions.","Keep final revision light. Organise your materials and rest well."];
+let day=0;const done=new Set();const $=id=>document.getElementById(id);
+function update(){let n=done.size,p=Math.round(n/110*100);$("pct").textContent=p+"% completed ("+n+"/110)";$("bar").style.width=p+"%";document.querySelectorAll(".day").forEach((b,i)=>b.classList.toggle("done",Array.from({length:11},(_,j)=>done.has(i+"-"+j)).every(Boolean)));}
+function home(){ $("detail").style.display="none";$("home").style.display="block";update();}
+function show(i){day=i;$("home").style.display="none";$("detail").style.display="block";$("tag").textContent="DAY "+String(i+1).padStart(2,"0")+" / 10";$("title").textContent=names[i];$("subtitle").textContent=subtitles[i];$("tip").innerHTML="💡 <b>Study tip:</b> "+tips[i];$("prev").disabled=i===0;$("next").textContent=i===9?"Back to all days":"Next day →";
+let activities=[[subjects[i%5],topics[i][0],"study"],["Breakfast break","Take a break and refresh","break"],[subjects[(i+1)%5],topics[i][1],"study"],["Short break","Stretch, drink water and relax","break"],[subjects[(i+2)%5],topics[i][2],"study"],["Practice session","Solve questions from today's topics","study"],["Lunch break","Have lunch and rest","break"],[subjects[(i+3)%5],topics[i][3],"study"],["Refreshment break","Take a screen-free break","break"],["Revision","Recall today's topics without notes","study"],["Daily recap","Record completed topics and plan tomorrow","study"]];
+$("rows").innerHTML="";activities.forEach((a,j)=>{let key=i+"-"+j,tr=document.createElement("tr");if(a[2]==="break")tr.className="break";let checked=done.has(key);tr.innerHTML="<td>"+times[j]+"</td><td><span class='task "+(checked?"checked":"")+"'>"+a[0]+" — "+a[1]+"</span></td><td><input type='checkbox' "+(checked?"checked":"")+" aria-label='Mark task complete'></td>";tr.querySelector("input").addEventListener("change",e=>{if(e.target.checked)done.add(key);else done.delete(key);tr.querySelector(".task").classList.toggle("checked",e.target.checked);update();});$("rows").appendChild(tr);});}
+names.forEach((n,i)=>{let b=document.createElement("button");b.className="day";b.innerHTML="<b>DAY "+String(i+1).padStart(2,"0")+"</b><strong>"+n+"</strong><small>"+subtitles[i]+"</small>";b.onclick=()=>show(i);$("days").appendChild(b);});
+$("back").onclick=home;$("prev").onclick=()=>show(Math.max(0,day-1));$("next").onclick=()=>day===9?home():show(day+1);update();
+</script></body></html>
